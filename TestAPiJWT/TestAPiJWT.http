@@ -1,0 +1,6 @@
+@TestAPiJWT_HostAddress = http://localhost:5125
+
+GET {{TestAPiJWT_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
