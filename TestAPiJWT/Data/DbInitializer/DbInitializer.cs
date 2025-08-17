@@ -34,8 +34,9 @@ namespace DALProject.DbInitializer
 
             // 2. Create Roles if they are not created
 
-            if (!_roleManager.RoleExistsAsync(Roles.Admin.ToString()).GetAwaiter().GetResult())
+            if (!_roleManager.RoleExistsAsync(Roles.SupperAdmin.ToString()).GetAwaiter().GetResult())
             {
+                _roleManager.CreateAsync(new IdentityRole(Roles.SupperAdmin.ToString())).GetAwaiter().GetResult();
                 _roleManager.CreateAsync(new IdentityRole(Roles.Admin.ToString())).GetAwaiter().GetResult();
                 _roleManager.CreateAsync(new IdentityRole(Roles.User.ToString())).GetAwaiter().GetResult();
 
@@ -47,11 +48,12 @@ namespace DALProject.DbInitializer
                     FirstName = "Admin",
                     LastName = "Admin",
                     Email = "admin@MageHubProject.com",
-					DateOfBirth = new DateOnly(2004,2,18),
 				}, "Admin#123").GetAwaiter().GetResult();
 
                 AppUser user = _dbContext.Set<AppUser>().FirstOrDefault(u => u.Email == "admin@MageHubProject.com");
+                _userManager.AddToRoleAsync(user, Roles.User.ToString()).GetAwaiter().GetResult();
                 _userManager.AddToRoleAsync(user, Roles.Admin.ToString()).GetAwaiter().GetResult();
+                _userManager.AddToRoleAsync(user, Roles.SupperAdmin.ToString()).GetAwaiter().GetResult();
             }
 
             return;

@@ -13,7 +13,6 @@ namespace TestAPiJWT.Helpers
                 Email = model.Email,
                 FirstName = model.FirstName,
                 LastName = model.LastName,
-                DateOfBirth = model.DateOfBirth,
             };
         }
         public static ResgisterModel ToResgisterModel(this AppUser user)
@@ -25,7 +24,6 @@ namespace TestAPiJWT.Helpers
                 Email = user.Email,
                 FirstName = user.FirstName,
                 LastName = user.LastName,
-                DateOfBirth = user.DateOfBirth
             };
         }
         public static UserDetailsModel ToUserDetailsModel(this AppUser user)
@@ -36,7 +34,6 @@ namespace TestAPiJWT.Helpers
                 Id = user.Id,
                 FirstName = user.FirstName,
                 LastName = user.LastName,
-                DateOfBirth = user.DateOfBirth,
                 UserName = user.UserName,
                 Email = user.Email,
                 Roles = new List<string>() // This should be populated with actual roles if needed
@@ -50,7 +47,6 @@ namespace TestAPiJWT.Helpers
                 Id = model.Id,
                 FirstName = model.FirstName,
                 LastName = model.LastName,
-                DateOfBirth = model.DateOfBirth,
                 UserName = model.UserName,
                 Email = model.Email
             };

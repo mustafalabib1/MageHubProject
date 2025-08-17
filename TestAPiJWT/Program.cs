@@ -8,6 +8,7 @@ using System.Text;
 using TestAPiJWT.Data;
 using TestAPiJWT.Helpers;
 using TestAPiJWT.Models;
+using TestAPiJWT.Repository;
 using TestAPiJWT.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,7 +23,14 @@ builder.Services.AddSwaggerGen();
 // Add Dependency Injection for services
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IDbInitializer, DbInitializer>();
+builder.Services.AddScoped<IEventService, EventService>();
+builder.Services.AddScoped<IPodcastService, PodcastService>();
+builder.Services.AddScoped<IEpisodeService, EpisodeService>();
 
+// Add Dependency Injection for repositories
+builder.Services.AddScoped<IEventRepository, EventRepository>();
+builder.Services.AddScoped<IPodcastRepository, PodcastRepository>();
+builder.Services.AddScoped<IEpisodeRepository, EpisodeRepository>();
 
 // Add Identity services 
 builder.Services.AddIdentity<AppUser, IdentityRole>().AddEntityFrameworkStores<ApplicationDbContext>();
@@ -57,7 +65,7 @@ builder.Services.AddAuthentication(option =>
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+//if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();

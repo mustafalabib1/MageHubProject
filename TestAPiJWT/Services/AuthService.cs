@@ -43,7 +43,11 @@ namespace TestAPiJWT.Services
             {
                 if(model.RoleName==nameof(Roles.User))
                     return "You cannot remove User role from a user";
-                else 
+                else if (model.RoleName == nameof(Roles.SupperAdmin))
+                    return "You cannot remove Super Admin role from a user";
+                else if (model.RoleName == nameof(Roles.Admin) && !await userManager.IsInRoleAsync(user, nameof(Roles.SupperAdmin)))
+                    return "Super Admin user only who can remove Admin role ";
+                else
                 {
                     var result = await userManager.RemoveFromRoleAsync(user, model.RoleName);
                     if (result.Succeeded)
@@ -62,7 +66,10 @@ namespace TestAPiJWT.Services
             var user = await userManager.FindByIdAsync(UserId);
             if (user is null)
                 return null;
-            return user.ToUserDetailsModel();
+            var roles = await userManager.GetRolesAsync(user);
+            var userDetails =user.ToUserDetailsModel();
+            userDetails.Roles = roles.ToList();
+            return userDetails;
         }
         public async Task<ICollection<UserViewModel>> GetAllUsersAsync()
         {

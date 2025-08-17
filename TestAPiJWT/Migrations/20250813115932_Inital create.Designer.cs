@@ -12,8 +12,8 @@ using TestAPiJWT.Data;
 namespace TestAPiJWT.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250812235104_add")]
-    partial class add
+    [Migration("20250813115932_Inital create")]
+    partial class Initalcreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

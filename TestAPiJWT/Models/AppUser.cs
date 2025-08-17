@@ -9,7 +9,7 @@ namespace TestAPiJWT.Models
         public string FirstName { get; set; }
         [Required,MaxLength(50)]
         public string LastName { get; set; }
-        [Required]
-        public DateOnly DateOfBirth { get; set; }
+        public List<Event> eventAttending { get; set; } = new List<Event>();
+        public List<Event>? eventCreated { get; set; } = new List<Event>();
     }
 }
