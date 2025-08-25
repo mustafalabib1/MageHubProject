@@ -9,6 +9,7 @@ namespace TestAPiJWT.Models
         public string FirstName { get; set; }
         [Required,MaxLength(50)]
         public string LastName { get; set; }
+        public string ProfilePictureUrl { get; set; } = string.Empty;
         public List<Event> eventAttending { get; set; } = new List<Event>();
         public List<Event>? eventCreated { get; set; } = new List<Event>();
     }

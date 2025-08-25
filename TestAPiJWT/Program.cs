@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using System.Reflection;
 using System.Text;
 using TestAPiJWT.Data;
 using TestAPiJWT.Helpers;
@@ -14,11 +13,22 @@ using TestAPiJWT.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// Add CORS services with a permissive policy and a consistent name.
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAllOrigins", // Consistent Policy Name
+        builder =>
+        {
+            builder.AllowAnyOrigin()
+                   .AllowAnyHeader()
+                   .AllowAnyMethod();
+        });
+});
 
 // Add Dependency Injection for services
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -32,7 +42,7 @@ builder.Services.AddScoped<IEventRepository, EventRepository>();
 builder.Services.AddScoped<IPodcastRepository, PodcastRepository>();
 builder.Services.AddScoped<IEpisodeRepository, EpisodeRepository>();
 
-// Add Identity services 
+// Add Identity services
 builder.Services.AddIdentity<AppUser, IdentityRole>().AddEntityFrameworkStores<ApplicationDbContext>();
 
 // Add Entity Framework Core with SQL Server
@@ -72,6 +82,10 @@ var app = builder.Build();
 }
 
 app.UseHttpsRedirection();
+app.UseRouting();
+
+// Use the correct and consistent policy name here.
+app.UseCors("AllowAllOrigins");
 
 app.UseAuthentication();
 app.UseAuthorization();

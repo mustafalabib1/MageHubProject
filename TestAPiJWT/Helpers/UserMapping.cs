@@ -36,6 +36,7 @@ namespace TestAPiJWT.Helpers
                 LastName = user.LastName,
                 UserName = user.UserName,
                 Email = user.Email,
+                ProfilePictureUrl = user.ProfilePictureUrl,
                 Roles = new List<string>() // This should be populated with actual roles if needed
             };
         }

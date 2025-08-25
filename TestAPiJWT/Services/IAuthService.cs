@@ -10,5 +10,8 @@ namespace TestAPiJWT.Services
         Task<string> RemoveRoleAcyn(RemoveRoleModel model);
         Task<ICollection<UserViewModel>> GetAllUsersAsync();
         Task<UserDetailsModel> GetUser(string UserId);
+        Task<UserDetailsModel> GetUserByNameAsync(string UserName);
+        Task<string> UpdateUser(Guid UserId, UserProfileUpdate model);
+        Task<string> ChangePasswordAsync(ChangePasswordModel model);
     }
 }

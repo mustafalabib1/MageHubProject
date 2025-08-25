@@ -9,8 +9,6 @@ namespace TestAPiJWT.Models
         [Required, MaxLength(100)]
         public string LastName { get; set; }
         [Required]
-        public DateOnly DateOfBirth { get; set; }
-        [Required, MaxLength(50)]
         public string UserName { get; set; }
         [Required, MaxLength(128)]
         [EmailAddress]

@@ -167,5 +167,63 @@ namespace TestAPiJWT.Services
                 signingCredentials: creds
             );
         }
+
+        public async Task<UserDetailsModel> GetUserByNameAsync(string UserName)
+        {
+            var user= await userManager.FindByNameAsync(UserName);
+            if (user is null)
+                return null;
+            var roles = await userManager.GetRolesAsync(user);
+            var userDetails = user.ToUserDetailsModel();
+            userDetails.Roles = roles.ToList();
+            return userDetails;
+        }
+
+        public async Task<string> UpdateUser(Guid UserId, UserProfileUpdate model)
+        {
+            var user = await userManager.FindByIdAsync(UserId.ToString());
+            if (user is null)
+            {
+                return "User not found";
+            }
+            if (model is null)
+            {
+                return "Invalid user update.";
+            }
+            user.Email = model.Email;
+            user.FirstName = model.FirstName;
+            user.LastName = model.LastName;
+            if (!string.IsNullOrEmpty(model.ProfilePictureUrl))
+            {
+                user.ProfilePictureUrl = model.ProfilePictureUrl;
+            }
+            var result = await userManager.UpdateAsync(user);
+            if (result.Succeeded)
+            {
+                return "User updated successfully.";
+            }
+            else
+            {
+                return string.Join(" ", result.Errors.Select(e => e.Description));
+            }
+        }
+
+        public async Task<string> ChangePasswordAsync(ChangePasswordModel model)
+        {
+            var user = await userManager.FindByIdAsync(model.UserId);
+            if (user is null)
+            {
+                return "User not found";
+            }
+            var result = await userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
+            if (result.Succeeded)
+            {
+                return "Password changed successfully.";
+            }
+            else
+            {
+                return string.Join(" ", result.Errors.Select(e => e.Description));
+            }
+        }
     }
 }
